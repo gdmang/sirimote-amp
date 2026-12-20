@@ -138,6 +138,13 @@ quit and reopen the app:
 - **Local Network** — to reach the Harmony Hub (allowed when macOS prompts).
 - **Automation** (System Events) — only if you use macOS Dictation or the
   Sleep/Restart dialog; macOS prompts once on first use.
+- **Control of Music** (macOS 27.3 and later) — for play/pause, next, previous
+  and seeking. macOS 27.3 rejects media keys posted by the app, so there it
+  controls Apple Music directly; other players are not controlled. Allow it when
+  macOS asks, or set Music to *Always* for the app under *System & App
+  Protection Override*.
+
+The app is ad-hoc signed, so macOS may ask for these again after each rebuild.
 
 ## Configuration
 

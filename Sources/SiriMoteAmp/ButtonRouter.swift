@@ -126,6 +126,10 @@ final class ButtonRouter {
         }
         let key: SystemActions.MediaKey = action == .rewind ? .rewind : .fast
         Log.shared.add("Start \(action.rawValue)")
+        if MusicControl.isNeeded {
+            MusicControl.send(action == .rewind ? .rewind : .fastForward)
+            return
+        }
         SystemActions.post(key, down: true)
         // Like a held keyboard media key: repeated key-downs until release.
         repeatTimers[button] = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
@@ -136,11 +140,16 @@ final class ButtonRouter {
     private func endHold(_ action: Action) {
         guard Self.continuous.contains(action) else { return }
         Log.shared.add("Stop \(action.rawValue)")
+        if MusicControl.isNeeded {
+            MusicControl.send(.resume)
+            return
+        }
         SystemActions.post(action == .rewind ? .rewind : .fast, down: false)
     }
 
     func perform(_ action: Action) {
         if config.debugLogging && !repeats(action) { Log.shared.add("Action: \(action.rawValue)") }
+        if MusicControl.isNeeded && performInMusic(action) { return }
         switch action {
         case .none, .macDefault: break
         case .sleepOptions: SystemActions.showSleepOptions()
@@ -163,6 +172,19 @@ final class ButtonRouter {
         case .macVolumeDown: SystemActions.tap(.soundDown)
         case .macMute: SystemActions.tap(.mute)
         }
+    }
+
+    /// Sends a transport action to Music; false if the action is not a transport action.
+    private func performInMusic(_ action: Action) -> Bool {
+        switch action {
+        case .playPause: MusicControl.send(.playPause)
+        case .previousTrack: MusicControl.send(.backTrack)
+        case .nextTrack: MusicControl.send(.nextTrack)
+        case .rewind: MusicControl.skip(.rewind)
+        case .fastForward: MusicControl.skip(.fastForward)
+        default: return false
+        }
+        return true
     }
 
     /// One-shot amp power: picks the right direction from the amp's current on/off state (its

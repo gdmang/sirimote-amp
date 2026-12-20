@@ -26,7 +26,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSUIElement</key><true/>
   <key>NSLocalNetworkUsageDescription</key><string>Sends the remote's volume and mute buttons to the amplifier through your Harmony Hub.</string>
   <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
-  <key>NSAppleEventsUsageDescription</key><string>Shows the Restart / Sleep / Shut Down dialog when you press the remote's power button.</string>
+  <key>NSAppleEventsUsageDescription</key><string>Controls Music from the remote, and shows the Restart / Sleep / Shut Down dialog.</string>
 </dict></plist>
 PLIST
 codesign --force --sign - "$APP"
