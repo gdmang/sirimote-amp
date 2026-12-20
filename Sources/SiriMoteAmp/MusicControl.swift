@@ -1,4 +1,5 @@
 import AppKit
+import ApplicationServices
 import Foundation
 
 /// Controls Apple Music directly with Apple events. macOS 27.3 rejects the media keys this
@@ -55,6 +56,61 @@ enum MusicControl {
     static func skip(_ command: Command) {
         send(command)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { send(.resume) }
+    }
+
+    /// Shows or leaves the full-screen Now Playing view by pressing its menu item (⇧⌘F) through
+    /// the Accessibility API. The item is found by its shortcut, so any system language works.
+    static func toggleNowPlaying() {
+        SystemActions.openApp(bundleID) // the view opens in front, so Music has to be active
+        pressNowPlaying(attemptsLeft: 8)
+    }
+
+    private static func pressNowPlaying(attemptsLeft: Int) {
+        // Retried, because Music may still be launching or coming to the front.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            var problem = "Music is not running"
+            if let app = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).first {
+                let axApp = AXUIElementCreateApplication(app.processIdentifier)
+                if !app.isActive {
+                    problem = "Music did not come to the front"
+                } else if let bar = attribute(axApp, kAXMenuBarAttribute), let item = nowPlayingItem(in: bar as! AXUIElement) {
+                    if attribute(item, kAXEnabledAttribute) as? Bool == false {
+                        problem = "the menu item is disabled"
+                    } else {
+                        let error = AXUIElementPerformAction(item, kAXPressAction as CFString)
+                        // Not retried: a press that did land would be undone by a second one.
+                        if error != .success { Log.shared.add("Now Playing: menu press returned AX error \(error.rawValue)") }
+                        return
+                    }
+                } else {
+                    problem = AXIsProcessTrusted() ? "no ⇧⌘F menu item found" : "needs Accessibility permission"
+                }
+            }
+            if attemptsLeft > 1 { pressNowPlaying(attemptsLeft: attemptsLeft - 1) }
+            else { Log.shared.add("Now Playing: \(problem)") }
+        }
+    }
+
+    /// The item with the shortcut ⇧⌘F in the top-level menus.
+    private static func nowPlayingItem(in bar: AXUIElement) -> AXUIElement? {
+        for title in children(bar) {
+            for menu in children(title) {
+                if let item = children(menu).first(where: {
+                    (attribute($0, kAXMenuItemCmdCharAttribute) as? String)?.uppercased() == "F"
+                        && attribute($0, kAXMenuItemCmdModifiersAttribute) as? Int == 1 // Shift; ⌘ is implied
+                }) { return item }
+            }
+        }
+        return nil
+    }
+
+    private static func children(_ element: AXUIElement) -> [AXUIElement] {
+        attribute(element, kAXChildrenAttribute) as? [AXUIElement] ?? []
+    }
+
+    private static func attribute(_ element: AXUIElement, _ name: String) -> AnyObject? {
+        var value: AnyObject?
+        return AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success ? value : nil
     }
 
     private static func code(_ s: String) -> FourCharCode {

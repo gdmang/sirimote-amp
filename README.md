@@ -45,7 +45,7 @@ over HTTP) works.
 | Play / Pause | macOS default | — |
 | Volume + / − | macOS default | — |
 | Mute | macOS default | — |
-| Menu | Open Apple Music | — |
+| Menu | Open Apple Music | Music's full-screen Now Playing view, on / off |
 | TV | Sleep the Mac | — |
 | Siri / mic | Hold to talk (voice) | — |
 
@@ -55,7 +55,7 @@ dialog on a long Power hold). **Not set** means the button does nothing.
 
 Any button can be remapped to any action in Settings. Available actions:
 `none, sleep, sleepOptions, previousTrack, nextTrack, rewind, fastForward,
-playPause, openApp, toggleWindow, claudeVoice, ampVolumeUp, ampVolumeDown,
+playPause, openApp, musicNowPlaying, toggleWindow, claudeVoice, ampVolumeUp, ampVolumeDown,
 ampMute, ampPower, ampChannelUp, ampChannelDown, macVolumeUp, macVolumeDown,
 macMute`.
 

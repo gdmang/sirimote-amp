@@ -160,6 +160,7 @@ final class ButtonRouter {
         case .fastForward: SystemActions.tap(.fast)
         case .toggleWindow: toggleWindow?()
         case .openApp: SystemActions.openApp(config.openAppBundleID ?? "com.apple.Music")
+        case .musicNowPlaying: MusicControl.toggleNowPlaying()
         case .claudeVoice: SystemActions.claudeVoice(bundleID: config.voiceAppBundleID ?? "com.anthropic.claudefordesktop")
         case .playPause: SystemActions.tap(.play)
         case .ampVolumeUp: amp.send(.volumeUp)

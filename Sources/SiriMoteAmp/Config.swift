@@ -12,6 +12,7 @@ enum Action: String, Codable, CaseIterable {
     case fastForward       // while held
     case toggleWindow      // show / hide this app's window
     case openApp           // launch / bring forward the app in Config.openAppBundleID
+    case musicNowPlaying   // show / leave Music's full-screen Now Playing view
     case claudeVoice       // bring Claude forward and toggle Dictation, to talk to it
     case playPause
     case ampVolumeUp
@@ -109,7 +110,7 @@ struct Config: Codable {
             Button.power.rawValue:      ButtonMapping(press: .ampPower, hold: .macDefault),
             Button.left.rawValue:       ButtonMapping(press: .previousTrack, hold: .rewind),
             Button.right.rawValue:      ButtonMapping(press: .nextTrack, hold: .fastForward),
-            Button.back.rawValue:       ButtonMapping(press: .openApp, hold: .none),
+            Button.back.rawValue:       ButtonMapping(press: .openApp, hold: .musicNowPlaying),
             Button.tv.rawValue:         ButtonMapping(press: .sleep, hold: .none),
             Button.select.rawValue:     ButtonMapping(press: .playPause, hold: .none),
             Button.playPause.rawValue:  ButtonMapping(press: .macDefault, hold: .none),
@@ -213,6 +214,7 @@ extension Action {
         case .macVolumeDown: return "Mac: Volume down"
         case .macMute: return "Mac: Mute"
         case .openApp: return "Mac: Open app"
+        case .musicNowPlaying: return "Mac: Music Now Playing (toggle)"
         case .claudeVoice: return "Mac: Hold to talk"
         case .toggleWindow: return "Mac: Show / hide settings"
         case .ampVolumeUp: return "Amp: Volume up"
@@ -229,7 +231,7 @@ extension Action {
     static let pickerOrder: [Action] = [
         .none, .macDefault,
         .sleep, .sleepOptions, .previousTrack, .nextTrack, .rewind, .fastForward,
-        .playPause, .macVolumeUp, .macVolumeDown, .macMute, .openApp, .claudeVoice, .toggleWindow,
+        .playPause, .macVolumeUp, .macVolumeDown, .macMute, .openApp, .musicNowPlaying, .claudeVoice, .toggleWindow,
         .ampVolumeUp, .ampVolumeDown, .ampMute, .ampPower, .ampChannelUp, .ampChannelDown,
     ]
 }
