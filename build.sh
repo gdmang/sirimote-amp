@@ -5,6 +5,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# Raise both for a release, and add the version to CHANGELOG.md.
+VERSION=1.1.0
+BUILD=2
+
 swift build -c release
 APP=${OUT:-build}/SiriMoteAmp.app
 mkdir -p "$(dirname "$APP")"
@@ -21,7 +25,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleExecutable</key><string>SiriMoteAmp</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1</string>
+  <key>CFBundleShortVersionString</key><string>$VERSION</string>
+  <key>CFBundleVersion</key><string>$BUILD</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
   <key>NSLocalNetworkUsageDescription</key><string>Sends the remote's volume and mute buttons to the amplifier through your Harmony Hub.</string>

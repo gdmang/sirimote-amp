@@ -284,6 +284,10 @@ POST), e.g. an ESPHome board: `http://ir-blaster.local/button/vol_up/press`. In
 - Inspired by [SiriMote](https://eternalstorms.at/sirimote) by Eternal Storms
   Software, which maps the Siri Remote to macOS media keys.
 
+## Version history
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 [MIT](LICENSE).

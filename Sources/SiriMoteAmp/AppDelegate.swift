@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self.statusLine.title = names.isEmpty ? "No Siri Remote connected" : "Connected: \(names.joined(separator: ", "))"
         }
         listener.start()
-        Log.shared.add("SiriMote Amp started. Config: \(Config.fileURL.path)")
+        Log.shared.add("\(AppInfo.nameAndVersion) started. Config: \(Config.fileURL.path)")
     }
 
     /// Pushes edited settings into the running app with no restart.
@@ -69,6 +69,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.button?.image = NSImage(systemSymbolName: "appletvremote.gen4", accessibilityDescription: "SiriMote Amp")
             ?? NSImage(systemSymbolName: "av.remote", accessibilityDescription: "SiriMote Amp")
         let menu = NSMenu()
+        let versionLine = NSMenuItem(title: AppInfo.nameAndVersion, action: nil, keyEquivalent: "")
+        versionLine.isEnabled = false
+        menu.addItem(versionLine)
         statusLine = NSMenuItem(title: "No Siri Remote connected", action: nil, keyEquivalent: "")
         statusLine.isEnabled = false
         menu.addItem(statusLine)

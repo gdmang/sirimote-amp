@@ -5,17 +5,21 @@ struct SettingsView: View {
     @ObservedObject var store: SettingsStore
 
     var body: some View {
-        TabView(selection: $store.selectedTab) {
-            ButtonsTab(store: store)
-                .tabItem { Label("Buttons", systemImage: "appletvremote.gen4") }.tag(SettingsStore.Tab.buttons)
-            AmplifierTab(store: store)
-                .tabItem { Label("Amplifier", systemImage: "hifispeaker") }.tag(SettingsStore.Tab.amplifier)
-            VoiceTab(store: store)
-                .tabItem { Label("Voice", systemImage: "mic") }.tag(SettingsStore.Tab.voice)
-            AppsTab(store: store)
-                .tabItem { Label("Apps & System", systemImage: "macwindow") }.tag(SettingsStore.Tab.apps)
-            LogTab(store: store)
-                .tabItem { Label("Log", systemImage: "list.bullet.rectangle") }.tag(SettingsStore.Tab.log)
+        VStack(spacing: 0) {
+            TabView(selection: $store.selectedTab) {
+                ButtonsTab(store: store)
+                    .tabItem { Label("Buttons", systemImage: "appletvremote.gen4") }.tag(SettingsStore.Tab.buttons)
+                AmplifierTab(store: store)
+                    .tabItem { Label("Amplifier", systemImage: "hifispeaker") }.tag(SettingsStore.Tab.amplifier)
+                VoiceTab(store: store)
+                    .tabItem { Label("Voice", systemImage: "mic") }.tag(SettingsStore.Tab.voice)
+                AppsTab(store: store)
+                    .tabItem { Label("Apps & System", systemImage: "macwindow") }.tag(SettingsStore.Tab.apps)
+                LogTab(store: store)
+                    .tabItem { Label("Log", systemImage: "list.bullet.rectangle") }.tag(SettingsStore.Tab.log)
+            }
+            Text(AppInfo.nameAndVersion)
+                .font(.caption).foregroundColor(.secondary).padding(.vertical, 6)
         }
         .frame(minWidth: 680, minHeight: 660)
         .padding(.top, 6)
