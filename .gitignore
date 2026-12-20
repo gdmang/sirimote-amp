@@ -1,0 +1,6 @@
+.build/
+build/
+build-next/
+.swiftpm/
+.DS_Store
+tools/iconwork/
