@@ -6,7 +6,7 @@ A tiny macOS menu-bar app that turns an **Apple Siri Remote** into a Mac media
 remote **and** a remote for a hi-fi amplifier. Media and transport keys control
 macOS, the mic button talks to a voice assistant, and the volume / ring keys
 control an amplifier by **infrared** through a Logitech Harmony Hub (running the
-community [Melodious](https://github.com/no-go/Melodious) firmware), a Broadlink
+community [Melodious](https://github.com/schlambos/harmony-hub-control) firmware), a Broadlink
 blaster, or any HTTP/shell IR bridge.
 
 <br clear="left">
@@ -181,13 +181,17 @@ device and must be enabled in System Settings › Keyboard › Dictation.
 ### Harmony Hub + Melodious (recommended)
 
 Logitech shut down the Harmony cloud, so the stock app can no longer add devices.
-On an end-of-life hub, install the community **Melodious** firmware, which serves
-an offline web UI from the hub at `http://<hub-ip>:8080`.
+On an end-of-life hub, install the community
+[**Melodious**](https://github.com/schlambos/harmony-hub-control) firmware (the
+*harmony-hub-control* project), which serves an offline web UI from the hub at
+`http://<hub-ip>:8080`. Melodious needs a **rooted** hub; rooting is done by the
+separate [harmony-hub-root](https://github.com/schlambos/harmony-hub-root) tool.
 
 > ⚠️ **Rooting / reflashing a Harmony Hub voids its warranty and can brick the
-> device.** Do it only if you understand the risk and follow the Melodious
-> project's instructions. This app does not root anything — it only talks to a
-> hub that already runs Melodious (or the stock engine).
+> device.** Do it only if you understand the risk and follow the
+> [harmony-hub-root](https://github.com/schlambos/harmony-hub-root) and Melodious
+> instructions. This app does not root anything — it only talks to a hub that
+> already runs Melodious (or the stock engine).
 
 1. In Melodious, **add a device** (type *Amplifier*, your amp's make/model) and
    **learn** its buttons: point the amp's own remote at the **front** of the hub
@@ -262,10 +266,13 @@ POST), e.g. an ESPHome board: `http://ir-blaster.local/button/vol_up/press`. In
 
 ## Credits & links
 
-- [Melodious](https://github.com/no-go/Melodious) — offline firmware/web UI for
-  end-of-life Harmony Hubs.
-- Inspired by [SiriMote](https://github.com/eternalstorms/SiriMote) by Eternal
-  Storms Software, which maps the Siri Remote to macOS media keys.
+- [Melodious](https://github.com/schlambos/harmony-hub-control) — offline
+  firmware / web UI for end-of-life Harmony Hubs, by schlambos.
+- [harmony-hub-root](https://github.com/schlambos/harmony-hub-root) — the tool
+  that roots the hub so Melodious can be installed. See also the
+  [harmony-ng](https://github.com/iranl/harmony-ng) local-firmware project.
+- Inspired by [SiriMote](https://eternalstorms.at/sirimote) by Eternal Storms
+  Software, which maps the Siri Remote to macOS media keys.
 
 ## License
 
