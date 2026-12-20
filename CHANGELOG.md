@@ -18,7 +18,8 @@ All notable changes to SiriMote Amp are listed here. The format follows
 - On macOS 27.3 and later, the ring controls Apple Music directly (play / pause,
   next, previous, rewind and fast-forward). Other players are not controlled there.
 - `build.sh` signs with a local self-signed certificate when there is one, so
-  macOS keeps the app's permissions across updates. Without one it still signs ad-hoc.
+  macOS can recognise updates as the same app instead of asking for every
+  permission again. Without one it still signs ad-hoc.
 
 ### Fixed
 
