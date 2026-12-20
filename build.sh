@@ -29,7 +29,15 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSAppleEventsUsageDescription</key><string>Controls Music from the remote, and shows the Restart / Sleep / Shut Down dialog.</string>
 </dict></plist>
 PLIST
-codesign --force --sign - "$APP"
+# Sign with a local certificate if there is one, so macOS keeps the app's permissions across
+# rebuilds; otherwise ad-hoc, which makes macOS ask again after every build.
+SIGN_IDENTITY=${SIGN_IDENTITY:-SiriMote Amp Local Signing}
+if security find-identity -p codesigning | grep -qF "\"$SIGN_IDENTITY\""; then
+  codesign --force --sign "$SIGN_IDENTITY" "$APP"
+else
+  echo "No \"$SIGN_IDENTITY\" certificate found; signing ad-hoc"
+  codesign --force --sign - "$APP"
+fi
 
 if [[ "${WITH_BROADLINK:-0}" == 1 ]]; then
 # Broadlink helper in its own Python environment

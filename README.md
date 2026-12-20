@@ -144,7 +144,10 @@ quit and reopen the app:
   macOS asks, or set Music to *Always* for the app under *System & App
   Protection Override*.
 
-The app is ad-hoc signed, so macOS may ask for these again after each rebuild.
+By default the app is ad-hoc signed, so macOS asks for these again after each
+rebuild. To keep them, create a self-signed **Code Signing** certificate named
+`SiriMote Amp Local Signing` in Keychain Access (Certificate Assistant › Create a
+Certificate). `build.sh` uses it when present; set `SIGN_IDENTITY` to use another.
 
 ## Configuration
 
